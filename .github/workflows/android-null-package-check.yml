@@ -10,6 +10,9 @@ on:
     paths:
       - 'jadx-core/**'
       - 'jadx-plugins/jadx-dex-input/**'
+      - 'buildSrc/**'
+      - 'build.gradle.kts'
+      - 'jitpack.yml'
       - '.github/workflows/android-null-package-check.yml'
 
 jobs:
@@ -31,3 +34,29 @@ jobs:
         run: ./gradlew :jadx-core:compileJava :jadx-plugins:jadx-dex-input:compileJava
         env:
           JADX_BUILD_JAVA_VERSION: 11
+
+  jitpack-publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Publish JitPack modules to Maven Local
+        run: ./gradlew :jadx-commons:jadx-zip:publishToMavenLocal :jadx-plugins:jadx-input-api:publishToMavenLocal :jadx-core:publishToMavenLocal :jadx-plugins:jadx-dex-input:publishToMavenLocal -x test
+        env:
+          JITPACK: "true"
+          VERSION: "ci-check"
+          JADX_BUILD_JAVA_VERSION: "11"
+
+      - name: Verify published Maven artifacts
+        run: |
+          test -f "$HOME/.m2/repository/com/github/whidpdonk-lgtm/jadx/jadx-core/ci-check/jadx-core-ci-check.pom"
+          test -f "$HOME/.m2/repository/com/github/whidpdonk-lgtm/jadx/jadx-dex-input/ci-check/jadx-dex-input-ci-check.pom"
