@@ -7,7 +7,7 @@ plugins {
 
 val jadxVersion = rootProject.extra["jadxVersion"] as String
 
-group = "io.github.skylot"
+group = if (System.getenv("JITPACK") == "true") "com.github.whidpdonk-lgtm.jadx" else "io.github.skylot"
 version = jadxVersion
 
 java {
