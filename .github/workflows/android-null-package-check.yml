@@ -1,0 +1,33 @@
+name: Android Null Package Fix
+
+on:
+  push:
+    branches:
+      - fix/android-null-package
+  pull_request:
+    branches:
+      - master
+    paths:
+      - 'jadx-core/**'
+      - 'jadx-plugins/jadx-dex-input/**'
+      - '.github/workflows/android-null-package-check.yml'
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Compile patched JADX modules
+        run: ./gradlew :jadx-core:compileJava :jadx-plugins:jadx-dex-input:compileJava
+        env:
+          JADX_BUILD_JAVA_VERSION: 11
