@@ -1,0 +1,8 @@
+jdk:
+  - openjdk17
+
+env:
+  JADX_BUILD_JAVA_VERSION: "11"
+
+install:
+  - ./gradlew :jadx-commons:jadx-zip:publishToMavenLocal :jadx-plugins:jadx-input-api:publishToMavenLocal :jadx-core:publishToMavenLocal :jadx-plugins:jadx-dex-input:publishToMavenLocal -x test
