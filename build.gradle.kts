@@ -11,7 +11,7 @@ plugins {
 
 val jadxEnv = loadEnv(file("$rootDir/.env"))
 
-val jadxVersion = jadxEnv["JADX_VERSION"] ?: "dev"
+val jadxVersion = jadxEnv["JADX_VERSION"] ?: System.getenv("VERSION") ?: "dev"
 extra.set("jadxVersion", jadxVersion)
 println("jadx version: $jadxVersion")
 version = jadxVersion
